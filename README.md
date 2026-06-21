@@ -10,6 +10,47 @@ A full-stack productivity web app with AI chatbot, task management, habit tracki
 
 ---
 
+## Project Screenshots
+### Dashboard
+
+The central productivity hub providing an overview of tasks, habits, completion rates, and productivity insights in a single view.
+
+<img width="1918" height="902" alt="Screenshot 2026-06-21 121029" src="https://github.com/user-attachments/assets/a33af8bf-ab69-497b-a61d-be7e9daddd42" />
+
+---
+
+### Task Management
+
+Create, update, organize, filter, and track tasks efficiently to maintain a structured workflow and improve daily productivity.
+
+<img width="1918" height="727" alt="Screenshot 2026-06-21 121048" src="https://github.com/user-attachments/assets/38adaabb-fb44-447d-8759-a8b41a3875e3" />
+
+---
+
+### Habit Tracker
+
+Monitor daily habits, maintain consistency through streak tracking, and build long-term positive routines.
+
+<img width="1918" height="815" alt="Screenshot 2026-06-21 121100" src="https://github.com/user-attachments/assets/40c19fd1-25da-44bd-9d9f-037408b189c8" />
+
+---
+
+### Analytics & Reports
+
+Visual reports and productivity analytics that help users understand performance trends and identify areas for improvement.
+
+<img width="1888" height="903" alt="Screenshot 2026-06-21 121127" src="https://github.com/user-attachments/assets/65b1a9ce-d2f1-4a53-8b3c-2a87631579b6" />
+
+---
+
+AI Productivity Assistant
+
+An intelligent AI-powered assistant that provides guidance, productivity suggestions, task planning support, and answers user queries.
+
+<img width="1900" height="887" alt="Screenshot 2026-06-21 121207" src="https://github.com/user-attachments/assets/80ca306a-7be5-4d37-9a8d-c346adbc9f23" />
+
+---
+
 ## Quick Start
 
 ### 1. Clone / open the project
