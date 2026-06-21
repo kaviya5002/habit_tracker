@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowAI — Productivity Tracker</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <link rel="stylesheet" href="/static/css/auth.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <link rel="stylesheet" href="/static/css/chat.css" />
+  <!-- Local Chart.js (no CDN) -->
+  <script src="/static/js/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════ AUTH SCREEN ═══════════════════════ -->
+<div id="auth-screen" class="screen active">
+  <canvas id="auth-canvas"></canvas>
+  <div class="auth-orb auth-orb-1"></div>
+  <div class="auth-orb auth-orb-2"></div>
+  <div class="auth-orb auth-orb-3"></div>
+  <div class="auth-grid"></div>
+
+  <div class="auth-split">
+
+    <!-- Left panel -->
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="auth-brand-icon">⚡</div>
+        <span class="auth-brand-name">FlowAI</span>
+      </div>
+
+      <div class="auth-illustration">
+        <div class="illus-ring illus-ring-1"></div>
+        <div class="illus-ring illus-ring-2"></div>
+        <div class="illus-ring illus-ring-3"></div>
+        <div class="illus-center">🧠</div>
+        <div class="illus-chip illus-chip-1">
+          <div class="chip-dot" style="background:var(--accent)"></div>
+          12 tasks done
+        </div>
+        <div class="illus-chip illus-chip-2">
+          <div class="chip-dot" style="background:var(--neon-blue)"></div>
+          3h 20m focused
+        </div>
+        <div class="illus-chip illus-chip-3">
+          <div class="chip-dot" style="background:var(--neon-purple)"></div>
+          Score: 87/100
+        </div>
+      </div>
+
+      <div class="auth-tagline-block">
+        <h2>Work smarter with<br><span>AI-powered</span> insights</h2>
+        <p>Track tasks, build habits, and unlock your peak productivity with your personal AI coach.</p>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="auth-right">
+      <div class="auth-card">
+        <button class="auth-theme-toggle" id="auth-theme-toggle" title="Toggle theme">🌙</button>
+
+        <div class="auth-logo-row">
+          <div class="auth-logo-icon">⚡</div>
+          <span class="auth-logo-name">FlowAI</span>
+        </div>
+
+        <div class="auth-card-header">
+          <div class="auth-card-title" id="auth-card-title">Welcome back</div>
+          <div class="auth-card-sub" id="auth-card-sub">Sign in to your FlowAI account</div>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Sign In</button>
+          <button class="auth-tab" data-tab="signup">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active" novalidate autocomplete="on">
+
+          <div class="float-group">
+            <input type="email" id="login-email" placeholder=" "
+              autocomplete="email" />
+            <label class="float-label" for="login-email">Email address</label>
+            <span class="float-icon">✉️</span>
+            <div class="float-action">
+              <span class="valid-icon">✓</span>
+              <span class="invalid-icon">✗</span>
+            </div>
+          </div>
+          <div class="float-error hidden" id="lg-email-error"></div>
+
+          <div class="float-group">
+            <input type="password" id="login-password" placeholder=" "
+              autocomplete="current-password" />
+            <label class="float-label" for="login-password">Password</label>
+            <span class="float-icon">🔒</span>
+            <div class="float-action">
+              <button type="button" class="pw-toggle" data-target="login-password" title="Show/hide">👁️</button>
+              <span class="valid-icon">✓</span>
+              <span class="invalid-icon">✗</span>
+            </div>
+          </div>
+          <div class="float-error hidden" id="lg-pw-error"></div>
+
+          <div class="auth-row">
+            <label class="remember-label">
+              <input type="checkbox" id="remember-me" />
+              Remember me
+            </label>
+            <button type="button" class="forgot-link" id="forgot-btn">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="auth-submit" id="login-btn">
+            <span class="btn-text">Sign In</span>
+            <span class="submit-arrow">→</span>
+          </button>
+
+          <div class="auth-demo-hint">
+            Demo: <strong>test@demo.com</strong> / <strong>password123</strong>
+          </div>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="auth-form" novalidate autocomplete="on">
+
+          <div class="float-group">
+            <input type="text" id="signup-name" placeholder=" "
+              autocomplete="name" />
+            <label class="float-label" for="signup-name">Full name</label>
+            <span class="float-icon">👤</span>
+            <div class="float-action">
+              <span class="valid-icon">✓</span>
+              <span class="invalid-icon">✗</span>
+            </div>
+          </div>
+          <div class="float-error hidden" id="sg-name-error"></div>
+
+          <div class="float-group">
+            <input type="email" id="signup-email" placeholder=" "
+              autocomplete="email" />
+            <label class="float-label" for="signup-email">Email address</label>
+            <span class="float-icon">✉️</span>
+            <div class="float-action">
+              <span class="valid-icon">✓</span>
+              <span class="invalid-icon">✗</span>
+            </div>
+          </div>
+          <div class="float-error hidden" id="sg-email-error"></div>
+
+          <div class="float-group">
+            <input type="password" id="signup-password" placeholder=" "
+              autocomplete="new-password" />
+            <label class="float-label" for="signup-password">Password (min 6 chars)</label>
+            <span class="float-icon">🔒</span>
+            <div class="float-action">
+              <button type="button" class="pw-toggle" data-target="signup-password" title="Show/hide">👁️</button>
+              <span class="valid-icon">✓</span>
+              <span class="invalid-icon">✗</span>
+            </div>
+          </div>
+          <div class="pw-strength-wrap">
+            <div class="pw-strength-track"><div class="pw-strength-fill" id="pw-strength-bar"></div></div>
+            <div class="pw-strength-label" id="pw-strength-label"></div>
+          </div>
+          <div class="float-error hidden" id="sg-pw-error"></div>
+
+          <button type="submit" class="auth-submit" id="signup-btn">
+            <span class="btn-text">Create Account</span>
+            <span class="submit-arrow">→</span>
+          </button>
+        </form>
+
+        <div class="auth-error-banner hidden" id="auth-error"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════ APP SCREEN ═══════════════════════ -->
+<div id="app-screen" class="screen">
+
+  <!-- Sidebar -->
+  <aside class="sidebar glass" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">FlowAI</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="tasks">
+        <span class="nav-icon">✅</span><span class="nav-label">Tasks</span>
+      </button>
+      <button class="nav-item" data-view="habits">
+        <span class="nav-icon">🔥</span><span class="nav-label">Habits</span>
+      </button>
+      <button class="nav-item" data-view="reports">
+        <span class="nav-icon">📈</span><span class="nav-label">Reports</span>
+      </button>
+      <button class="nav-item" data-view="timer">
+        <span class="nav-icon">⏱</span><span class="nav-label">Timer</span>
+      </button>
+      <button class="nav-item" data-view="chat">
+        <span class="nav-icon">🤖</span><span class="nav-label">AI Assistant</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+        <span id="theme-icon">☀️</span>
+      </button>
+      <div class="user-chip">
+        <div class="user-avatar" id="user-avatar">U</div>
+        <span class="user-name" id="user-name">User</span>
+      </div>
+      <button class="logout-btn" id="logout-btn" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header glass">
+    <button class="hamburger" id="hamburger">☰</button>
+    <span class="logo-text">FlowAI</span>
+    <button class="theme-toggle-mobile" id="theme-toggle-mobile">☀️</button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" id="main-content">
+
+    <!-- ── Dashboard View ── -->
+    <div class="view active" id="view-dashboard">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Good <span id="greeting-time">morning</span>, <span id="greeting-name">there</span> 👋</h1>
+          <p class="view-subtitle">Here's your productivity overview</p>
+        </div>
+        <div class="header-date" id="header-date"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card glass" data-color="purple">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-total-tasks">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+          <div class="stat-trend" id="stat-completion-rate">0%</div>
+        </div>
+        <div class="stat-card glass" data-color="green">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-completed">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-trend positive">↑ Today</div>
+        </div>
+        <div class="stat-card glass" data-color="orange">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-overdue">0</span>
+            <span class="stat-label">Overdue</span>
+          </div>
+          <div class="stat-trend negative" id="stat-pending">0 pending</div>
+        </div>
+        <div class="stat-card glass" data-color="blue">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-streak">0</span>
+            <span class="stat-label">Top Streak</span>
+          </div>
+          <div class="stat-trend" id="stat-habits-today">0 habits today</div>
+        </div>
+        <div class="stat-card glass" data-color="teal">
+          <div class="stat-icon">⏱</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-time-today">0h</span>
+            <span class="stat-label">Time Today</span>
+          </div>
+          <div class="stat-trend" id="stat-time-week">0h this week</div>
+        </div>
+        <div class="stat-card glass score-card" data-color="accent">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 44 44">
+              <circle class="score-ring-bg" cx="22" cy="22" r="18" />
+              <circle class="score-ring-fill" id="score-ring-fill" cx="22" cy="22" r="18" />
+            </svg>
+            <span class="score-value" id="stat-score">0</span>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Productivity Score</span>
+            <span class="stat-trend" id="stat-score-label">Keep going!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card glass">
+          <h3 class="card-title">Weekly Activity</h3>
+          <div class="chart-wrap"><canvas id="weekly-chart"></canvas></div>
+        </div>
+        <div class="card glass">
+          <h3 class="card-title">Task Priority</h3>
+          <div class="chart-wrap chart-wrap-sm"><canvas id="priority-chart"></canvas></div>
+        </div>
+        <div class="card glass upcoming-card">
+          <h3 class="card-title">Upcoming Tasks</h3>
+          <div id="upcoming-tasks" class="task-mini-list"></div>
+        </div>
+        <div class="card glass">
+          <h3 class="card-title">Habit Heatmap <span style="font-size:.75rem;font-weight:400;color:var(--text-3)">(28 days)</span></h3>
+          <div id="habit-heatmap" class="habit-heatmap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tasks View ── -->
+    <div class="view" id="view-tasks">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Tasks</h1>
+          <p class="view-subtitle">Manage your to-dos</p>
+        </div>
+        <button class="btn-primary" id="open-task-modal">+ New Task</button>
+      </div>
+
+      <div class="filter-bar glass">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" data-filter="high">🔴 High</button>
+        <button class="filter-btn" data-filter="medium">🟡 Medium</button>
+        <button class="filter-btn" data-filter="low">🟢 Low</button>
+        <div class="filter-bar-right">
+          <select id="task-sort" class="sort-select">
+            <option value="created">Newest first</option>
+            <option value="priority">By priority</option>
+            <option value="due">By due date</option>
+          </select>
+          <input type="text" id="task-search" class="search-input" placeholder="🔍 Search tasks..." />
+        </div>
+      </div>
+
+      <!-- Bulk action bar (shown when tasks are selected) -->
+      <div class="bulk-bar glass hidden" id="bulk-bar">
+        <span class="bulk-count" id="bulk-count">0 selected</span>
+        <button class="btn-primary" id="bulk-complete-btn">✓ Complete all</button>
+        <button class="btn-secondary" id="bulk-cancel-btn">Cancel</button>
+      </div>
+
+      <div id="tasks-list" class="tasks-grid"></div>
+    </div>
+
+    <!-- ── Habits View ── -->
+    <div class="view" id="view-habits">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Habits</h1>
+          <p class="view-subtitle">Build lasting routines</p>
+        </div>
+        <button class="btn-primary" id="open-habit-modal">+ New Habit</button>
+      </div>
+      <div id="habits-list" class="habits-grid"></div>
+    </div>
+
+    <!-- ── Reports View ── -->
+    <div class="view" id="view-reports">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Reports</h1>
+          <p class="view-subtitle">Your productivity insights</p>
+        </div>
+        <div class="report-header-actions">
+          <div class="report-tabs">
+            <button class="report-tab active" data-tab="overview">Overview</button>
+            <button class="report-tab" data-tab="daily">Daily</button>
+            <button class="report-tab" data-tab="weekly">Weekly</button>
+            <button class="report-tab" data-tab="trends">30-Day Trends</button>
+          </div>
+          <button class="btn-secondary" id="export-csv-btn">📊 Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="report-panel active" id="rp-overview">
+        <div class="reports-grid">
+          <div class="card glass">
+            <h3 class="card-title">7-Day Task Completion</h3>
+            <div class="chart-wrap"><canvas id="report-weekly-chart"></canvas></div>
+          </div>
+          <div class="card glass">
+            <h3 class="card-title">Priority Breakdown</h3>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="report-priority-chart"></canvas></div>
+          </div>
+          <div class="card glass">
+            <h3 class="card-title">Category Breakdown</h3>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="report-category-chart"></canvas></div>
+          </div>
+          <div class="card glass">
+            <h3 class="card-title">Daily Focus Hours (7 days)</h3>
+            <div class="chart-wrap"><canvas id="report-time-chart"></canvas></div>
+          </div>
+          <div class="card glass report-summary-card">
+            <h3 class="card-title">Summary</h3>
+            <div id="report-summary" class="report-summary"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Tab -->
+      <div class="report-panel" id="rp-daily">
+        <div class="daily-report-grid">
+          <!-- Score banner -->
+          <div class="card glass daily-score-card">
+            <div class="daily-score-left">
+              <div class="daily-score-ring-wrap">
+                <svg viewBox="0 0 120 120" class="daily-score-ring">
+                  <circle class="dsr-bg" cx="60" cy="60" r="50"/>
+                  <circle class="dsr-fill" id="daily-score-ring" cx="60" cy="60" r="50"/>
+                </svg>
+                <span class="daily-score-num" id="daily-score-num">0</span>
+              </div>
+              <div>
+                <div class="daily-score-label">Today's Score</div>
+                <div class="daily-score-hint" id="daily-score-hint">Loading...</div>
+                <div class="daily-date" id="daily-date"></div>
+              </div>
+            </div>
+            <div class="daily-score-stats">
+              <div class="dss-item">
+                <span class="dss-val" id="daily-tasks-done">0</span>
+                <span class="dss-label">Tasks done</span>
+                <span class="dss-delta" id="daily-tasks-delta"></span>
+              </div>
+              <div class="dss-item">
+                <span class="dss-val" id="daily-focus-hours">0h</span>
+                <span class="dss-label">Focus time</span>
+                <span class="dss-delta" id="daily-focus-delta"></span>
+              </div>
+              <div class="dss-item">
+                <span class="dss-val" id="daily-habits-rate">0%</span>
+                <span class="dss-label">Habit rate</span>
+                <span class="dss-delta" id="daily-habits-done">0/0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hourly focus chart -->
+          <div class="card glass">
+            <h3 class="card-title">Hourly Focus Distribution</h3>
+            <div class="chart-wrap"><canvas id="daily-hourly-chart"></canvas></div>
+          </div>
+
+          <!-- Habit progress bars -->
+          <div class="card glass">
+            <h3 class="card-title">Today's Habits</h3>
+            <div id="daily-habit-bars" class="progress-bar-list"></div>
+          </div>
+
+          <!-- Urgent tasks -->
+          <div class="card glass">
+            <h3 class="card-title">Urgent &amp; Overdue</h3>
+            <div id="daily-urgent-tasks" class="task-mini-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Tab -->
+      <div class="report-panel" id="rp-weekly">
+        <div class="reports-grid">
+          <!-- Comparison cards -->
+          <div class="card glass weekly-compare-card">
+            <h3 class="card-title">This Week vs Last Week</h3>
+            <div id="weekly-compare" class="weekly-compare"></div>
+          </div>
+
+          <!-- This week vs last week bar chart -->
+          <div class="card glass">
+            <h3 class="card-title">Daily Tasks — This vs Last Week</h3>
+            <div class="chart-wrap"><canvas id="weekly-compare-chart"></canvas></div>
+          </div>
+
+          <!-- Focus hours comparison -->
+          <div class="card glass">
+            <h3 class="card-title">Daily Focus Hours — This vs Last Week</h3>
+            <div class="chart-wrap"><canvas id="weekly-focus-chart"></canvas></div>
+          </div>
+
+          <!-- Habit consistency bars -->
+          <div class="card glass report-summary-card">
+            <h3 class="card-title">Habit Consistency This Week</h3>
+            <div id="weekly-habit-bars" class="progress-bar-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trends Tab -->
+      <div class="report-panel" id="rp-trends">
+        <div class="reports-grid">
+          <div class="card glass report-summary-card">
+            <h3 class="card-title">30-Day Task Completion Trend</h3>
+            <div class="chart-wrap chart-wrap-lg"><canvas id="trend-tasks-chart"></canvas></div>
+          </div>
+          <div class="card glass report-summary-card">
+            <h3 class="card-title">30-Day Focus Hours Trend</h3>
+            <div class="chart-wrap chart-wrap-lg"><canvas id="trend-focus-chart"></canvas></div>
+          </div>
+          <div class="card glass report-summary-card">
+            <h3 class="card-title">30-Day Habit Consistency %</h3>
+            <div class="chart-wrap chart-wrap-lg"><canvas id="trend-habits-chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Timer View ── -->
+    <div class="view" id="view-timer">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Focus Timer</h1>
+          <p class="view-subtitle">Track your productive hours</p>
+        </div>
+        <div class="timer-today-badge glass">
+          <span>⏱</span>
+          <span id="timer-today-total">0h 0m today</span>
+        </div>
+      </div>
+
+      <div class="timer-layout">
+        <!-- Main timer widget -->
+        <div class="card glass timer-card">
+          <div class="timer-display">
+            <div class="timer-ring-wrap">
+              <svg class="timer-ring" viewBox="0 0 200 200">
+                <circle class="timer-ring-bg" cx="100" cy="100" r="88"/>
+                <circle class="timer-ring-progress" id="timer-ring-progress" cx="100" cy="100" r="88"/>
+              </svg>
+              <div class="timer-time-wrap">
+                <span class="timer-digits" id="timer-display">00:00</span>
+                <span class="timer-mode-label" id="timer-mode-label">Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-label-row">
+            <input type="text" id="timer-label" placeholder="What are you working on?" maxlength="80" />
+          </div>
+
+          <div class="timer-presets">
+            <button class="preset-btn" data-mins="25">25m</button>
+            <button class="preset-btn" data-mins="45">45m</button>
+            <button class="preset-btn" data-mins="60">1h</button>
+            <button class="preset-btn" data-mins="90">1.5h</button>
+            <button class="preset-btn active" data-mins="0">Free</button>
+          </div>
+
+          <div class="timer-controls">
+            <button class="timer-btn-secondary" id="timer-reset" title="Reset">↺</button>
+            <button class="timer-btn-primary" id="timer-toggle">▶ Start</button>
+            <button class="timer-btn-secondary" id="timer-lap" title="Lap" disabled>📍 Lap</button>
+          </div>
+        </div>
+
+        <!-- Session log -->
+        <div class="card glass timer-log-card">
+          <div class="timer-log-header">
+            <h3 class="card-title">Session Log</h3>
+            <span class="timer-log-count" id="timer-log-count">0 sessions</span>
+          </div>
+          <div id="timer-log" class="timer-log"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Chat View ── -->
+    <div class="view" id="view-chat">
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">AI Assistant</h1>
+          <p class="view-subtitle">Your personal productivity coach</p>
+        </div>
+        <div class="chat-header-actions">
+          <div class="ai-status"><span class="status-dot"></span> Online</div>
+          <button class="btn-secondary btn-clear-chat" id="clear-chat-btn" title="Clear history">🗑 Clear</button>
+        </div>
+      </div>
+      <div class="chat-container glass">
+        <!-- Empty state (shown when no messages) -->
+        <div class="chat-empty" id="chat-empty">
+          <div class="chat-empty-icon">🤖</div>
+          <h3>FlowAI Coach</h3>
+          <p>Ask me anything about productivity, focus, habits, or goal-setting.</p>
+          <div class="chat-empty-prompts">
+            <button class="quick-btn" data-msg="How can I improve my focus?">💡 Focus tips</button>
+            <button class="quick-btn" data-msg="Help me beat procrastination">🚀 Beat procrastination</button>
+            <button class="quick-btn" data-msg="Best morning routine for productivity?">🌅 Morning routine</button>
+            <button class="quick-btn" data-msg="How do I build better habits?">🔥 Build habits</button>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+          <div class="quick-prompts" id="quick-prompts">
+            <button class="quick-btn" data-msg="How can I improve my focus?">💡 Focus</button>
+            <button class="quick-btn" data-msg="Help me prioritize my tasks">📋 Prioritize</button>
+            <button class="quick-btn" data-msg="Give me a motivation boost">⚡ Motivate</button>
+            <button class="quick-btn" data-msg="Best habits for productivity?">🔥 Habits</button>
+            <button class="quick-btn" data-msg="How do I manage stress better?">🧘 Stress</button>
+            <button class="quick-btn" data-msg="Tips for better sleep?">😴 Sleep</button>
+          </div>
+          <div class="chat-input-row">
+            <div class="chat-textarea-wrap">
+              <textarea id="chat-input" placeholder="Ask your AI coach anything..." rows="1" maxlength="1000"></textarea>
+              <span class="char-counter" id="char-counter">0 / 1000</span>
+            </div>
+            <button class="btn-send" id="chat-send" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Sidebar overlay for mobile -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- ═══════════════════════ MODALS ═══════════════════════ -->
+<div class="modal-overlay hidden" id="task-modal">
+  <div class="modal glass">
+    <div class="modal-header">
+      <h3 id="task-modal-title">New Task</h3>
+      <button class="modal-close" data-modal="task-modal">✕</button>
+    </div>
+    <form id="task-form">
+      <input type="hidden" id="task-id" />
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" id="task-title" placeholder="What needs to be done?" required />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="task-desc" placeholder="Add details..." rows="3"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="task-priority">
+            <option value="high">🔴 High</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="task-category">
+            <option value="general">General</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+            <option value="learning">Learning</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" id="task-due" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-modal="task-modal">Cancel</button>
+        <button type="submit" class="btn-primary">Save Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="habit-modal">
+  <div class="modal glass">
+    <div class="modal-header">
+      <h3>New Habit</h3>
+      <button class="modal-close" data-modal="habit-modal">✕</button>
+    </div>
+    <form id="habit-form">
+      <div class="form-group">
+        <label>Habit Name *</label>
+        <input type="text" id="habit-name" placeholder="e.g. Morning meditation" required />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Frequency</label>
+          <select id="habit-frequency">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <input type="color" id="habit-color" value="#6366f1" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-modal="habit-modal">Cancel</button>
+        <button type="submit" class="btn-primary">Create Habit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/auth.js"></script>
+<script src="/static/js/tasks.js"></script>
+<script src="/static/js/habits.js"></script>
+<script src="/static/js/reports.js"></script>
+<script src="/static/js/timer.js"></script>
+<script src="/static/js/chat.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
