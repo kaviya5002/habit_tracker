@@ -1,9 +1,0 @@
-{
-  "9543c6d4-d0dd-4b38-8706-8270370d58f6": {
-    "id": "9543c6d4-d0dd-4b38-8706-8270370d58f6",
-    "name": "Demo User",
-    "email": "test@demo.com",
-    "password": "pbkdf2:sha256:1000000$2ZkBVXnH2o1dcVu7$d59d4682e6e602a77b39b3efb87dd8da748ad5ecc0d568476b1baa504be0def3",
-    "created_at": "2024-01-01T00:00:00"
-  }
-}
